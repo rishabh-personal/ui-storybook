@@ -1,0 +1,107 @@
+##############################################################################
+# publish-vue.yml — Build, version, and publish @zwing/vue-ui to GitHub Packages
+#
+# Triggers:
+#   • Push to main with changes in packages/vue-ui/** or .changeset/**
+#   • Merge of a Changesets Release PR → publishes a new npm version
+##############################################################################
+
+name: Release Vue UI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "packages/vue-ui/**"
+      - ".changeset/**"
+      - "package.json"
+      - "turbo.json"
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release:
+    name: Release @zwing/vue-ui
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write       # create tags & releases
+      packages: write       # push to GitHub Packages (npm registry)
+      pull-requests: write  # open Release PRs
+
+    steps:
+      # ── 1. Checkout ─────────────────────────────────────────────────────────
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # Changesets needs full git history
+
+      # ── 2. Setup ─────────────────────────────────────────────────────────────
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@zwing"
+
+      - name: Install dependencies (workspace root)
+        run: npm ci
+
+      # ── 3. Type-check lib ────────────────────────────────────────────────────
+      - name: Type-check @zwing/vue-ui
+        working-directory: packages/vue-ui
+        run: npm run typecheck:lib
+
+      # ── 4. Build ─────────────────────────────────────────────────────────────
+      - name: Build @zwing/vue-ui library
+        working-directory: packages/vue-ui
+        run: npm run build:lib
+
+      # ── 5. Build Storybook (docs artifact) ───────────────────────────────────
+      - name: Build Vue Storybook
+        working-directory: packages/vue-ui
+        run: npm run build-storybook
+
+      - name: Upload Vue Storybook artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vue-storybook-static
+          path: packages/vue-ui/storybook-static/
+          retention-days: 30
+
+      # ── 6. Changesets: open Release PR or publish ────────────────────────────
+      - name: Create Release PR or Publish
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          publish: npm run release
+          title: "chore: release @zwing/vue-ui"
+          commit: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # ── 7. Notify consuming Vue apps on new publish ──────────────────────────
+      - name: Notify Vue consumers (repository_dispatch)
+        if: steps.changesets.outputs.published == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.CONSUMER_REPOS_TOKEN }}
+          script: |
+            const repos = (process.env.VUE_CONSUMER_REPOS || '').split(',').filter(Boolean);
+            for (const repo of repos) {
+              const [owner, repoName] = repo.trim().split('/');
+              await github.rest.repos.createDispatchEvent({
+                owner,
+                repo: repoName,
+                event_type: 'zwing-vue-ui-published',
+                client_payload: {
+                  version: '${{ steps.changesets.outputs.publishedPackages }}'
+                }
+              });
+              console.log(`Dispatched to ${repo}`);
+            }
+        env:
+          # Comma-separated list of Vue consuming repos: "my-org/vue-app-a,my-org/vue-app-b"
+          VUE_CONSUMER_REPOS: ${{ vars.VUE_CONSUMER_REPOS }}

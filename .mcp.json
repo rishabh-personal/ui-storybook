@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "figma-desktop": {
+      "url": "http://127.0.0.1:3845/mcp"
+    },
+    "syncfusion-typescript": {
+      "command": "npx",
+      "args": ["-y", "@syncfusion/typescript-assistant@latest"],
+      "env": {
+        "Syncfusion_API_Key_Path": "/Users/rishabhshukla/.syncfusion-api.key"
+      }
+    }
+  }
+}

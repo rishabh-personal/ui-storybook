@@ -1,0 +1,67 @@
+##############################################################################
+# consumer-update.yml — Add this file to EACH consuming frontend repo
+#
+# When @zwing/ui publishes a new version, this workflow auto-opens a PR
+# in the consuming repo to bump the dependency.
+#
+# Setup in consuming repo:
+#   1. Copy this file to .github/workflows/zwing-ui-update.yml
+#   2. Add CONSUMER_REPOS_TOKEN secret (PAT with repo scope) from zwing-ui repo
+##############################################################################
+
+name: Update @zwing/ui
+
+on:
+  repository_dispatch:
+    types: [zwing-ui-published]
+
+jobs:
+  update:
+    name: Bump @zwing/ui
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@zwing"
+
+      - name: Configure npm for GitHub Packages
+        run: |
+          echo "@zwing:registry=https://npm.pkg.github.com" >> .npmrc
+          echo "//npm.pkg.github.com/:_authToken=${{ secrets.GITHUB_TOKEN }}" >> .npmrc
+
+      - name: Update @zwing/ui to latest
+        run: npm update @zwing/ui --save
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: "chore/update-zwing-ui-${{ github.run_number }}"
+          title: "chore: update @zwing/ui to latest"
+          body: |
+            ## @zwing/ui Update
+
+            This PR was auto-generated after a new version of `@zwing/ui` was published.
+
+            **What changed?**
+            Check the [release notes](https://github.com/YOUR_ORG/zwing-ui/releases) for details.
+
+            **Review checklist:**
+            - [ ] Visual diff looks correct (run Storybook locally)
+            - [ ] No TypeScript errors (`npm run typecheck`)
+            - [ ] Tests pass (`npm test`)
+          commit-message: "chore: update @zwing/ui"
+          labels: |
+            dependencies
+            design-system

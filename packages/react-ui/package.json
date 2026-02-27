@@ -1,0 +1,82 @@
+{
+  "name": "@zwing/ui",
+  "version": "0.1.0",
+  "description": "Zwing Console design system — React + Tailwind components",
+  "keywords": ["design-system", "react", "tailwind", "zwing"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_ORG/zwing-ui.git"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./tailwind-preset": "./tailwind.preset.js",
+    "./styles": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "src/components",
+    "src/lib",
+    "tailwind.preset.js"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "build:lib": "tsup --config tsup.config.ts",
+    "typecheck:lib": "tsc --project tsconfig.lib.json --noEmit",
+    "release": "npm run build:lib && changeset publish",
+    "version": "changeset version"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "tailwindcss": ">=3",
+    "@radix-ui/react-dialog": ">=1",
+    "@radix-ui/react-tooltip": ">=1",
+    "@radix-ui/react-slot": ">=1"
+  },
+  "peerDependenciesMeta": {
+    "@radix-ui/react-dialog":  { "optional": false },
+    "@radix-ui/react-tooltip": { "optional": false },
+    "@radix-ui/react-slot":    { "optional": false }
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.4",
+    "@radix-ui/react-label": "^2.1.1",
+    "@radix-ui/react-slot": "^1.1.1",
+    "@radix-ui/react-tooltip": "^1.1.6",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "@storybook/addon-a11y": "^8.6.17",
+    "@storybook/addon-essentials": "^8.6.17",
+    "@storybook/addon-interactions": "^8.6.17",
+    "@storybook/blocks": "^8.6.17",
+    "@storybook/react": "^8.6.17",
+    "@storybook/react-vite": "^8.6.17",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5.1.4",
+    "autoprefixer": "^10.0.1",
+    "postcss": "^8",
+    "storybook": "^8.6.17",
+    "tailwindcss": "^3.4.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5",
+    "vite": "^6.0.0"
+  }
+}

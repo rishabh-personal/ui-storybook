@@ -1,0 +1,34 @@
+{
+  "name": "zwing-monorepo",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Zwing Console design system monorepo — React + Vue",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_ORG/zwing-ui.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "turbo run build:lib",
+    "dev": "turbo run dev",
+    "storybook": "turbo run storybook",
+    "build-storybook": "turbo run build-storybook",
+    "typecheck": "turbo run typecheck:lib",
+    "lint": "turbo run lint",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "turbo run build:lib && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.10",
+    "turbo": "^2.3.3",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "npm@10"
+}

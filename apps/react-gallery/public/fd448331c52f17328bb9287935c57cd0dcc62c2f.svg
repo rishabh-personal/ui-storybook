@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 36 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="toggle-lg-on">
+<path id="shape" d="M3 12C3 7.02944 7.02944 3 12 3H24C28.9706 3 33 7.02944 33 12C33 16.9706 28.9706 21 24 21H12C7.02944 21 3 16.9706 3 12Z" fill="var(--fill-0, #8540F5)"/>
+<circle id="shape_2" cx="24" cy="12" r="7" fill="var(--fill-0, white)"/>
+</g>
+</svg>

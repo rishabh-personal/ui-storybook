@@ -1,0 +1,68 @@
+{
+  "name": "@zwing/vue-ui",
+  "version": "0.1.0",
+  "description": "Zwing Console Vue 3 design system — Syncfusion components",
+  "keywords": [
+    "design-system",
+    "vue",
+    "syncfusion",
+    "zwing"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_ORG/zwing-ui.git"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./src/styles/globals.css"
+  },
+  "files": [
+    "dist",
+    "src/components",
+    "src/styles"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build:lib": "vite build",
+    "storybook": "storybook dev -p 6007",
+    "build-storybook": "storybook build",
+    "typecheck:lib": "vue-tsc --noEmit"
+  },
+  "peerDependencies": {
+    "tailwindcss": ">=3",
+    "vue": ">=3.3"
+  },
+  "dependencies": {
+    "@syncfusion/ej2-vue-buttons": "^28",
+    "@syncfusion/ej2-vue-calendars": "^28",
+    "@syncfusion/ej2-vue-charts": "^28",
+    "@syncfusion/ej2-vue-dropdowns": "^28",
+    "@syncfusion/ej2-vue-inputs": "^28",
+    "@syncfusion/ej2-vue-navigations": "^28",
+    "@syncfusion/ej2-vue-popups": "^28",
+    "@syncfusion/ej2-vue-progressbar": "^28.2.7",
+    "@syncfusion/ej2-vue-richtexteditor": "^28"
+  },
+  "devDependencies": {
+    "@storybook/addon-essentials": "^8",
+    "@storybook/addon-interactions": "^8",
+    "@storybook/vue3": "^8",
+    "@storybook/vue3-vite": "^8",
+    "@vitejs/plugin-vue": "^5",
+    "storybook": "^8",
+    "typescript": "^5",
+    "vite": "^6",
+    "vite-plugin-dts": "^4",
+    "vue": "^3.5",
+    "vue-tsc": "^2"
+  }
+}

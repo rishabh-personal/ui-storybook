@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── shadcn layout tokens ─────────────────────────── */
+    --background: 0 0% 100%;
+    --foreground: 210 11% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 15%;
+    --muted: 210 17% 95%;
+    --muted-foreground: 210 9% 31%;
+    --border: 210 14% 89%;
+    --input: 210 14% 89%;
+    --ring: 264 91% 51%;
+    --radius: 0.25rem;
+
+    /* ── Zwing text tokens ───────────────────────────── */
+    --text-primary: #212529;
+    --text-secondary: #495057;
+    --text-disabled: #ced4da;
+
+    /* ── Zwing surface tokens ────────────────────────── */
+    --surface-primary: #ffffff;
+
+    /* ── Zwing button: primary (purple) ─────────────── */
+    --btn-primary-bg:          #6610f2;
+    --btn-primary-bg-hover:    #520dc2;
+    --btn-primary-bg-pressed:  #3d0a91;
+    --btn-primary-bg-disabled: #e9ecef;
+    --btn-primary-text:          #ffffff;
+    --btn-primary-text-disabled: #adb5bd;
+
+    /* ── Zwing button: primary subdued (teal) ────────── */
+    --btn-subdued-bg:         #00a2c0;
+    --btn-subdued-bg-hover:   #087990;
+    --btn-subdued-bg-pressed: #055160;
+
+    /* ── Zwing button: secondary (outline purple) ────── */
+    --btn-secondary-bg:         transparent;
+    --btn-secondary-bg-hover:   #9eeaf9;
+    --btn-secondary-bg-pressed: #6edff6;
+    --btn-secondary-text:          #6610f2;
+    --btn-secondary-text-disabled: #adb5bd;
+
+    /* ── Zwing button: tertiary (ghost) ──────────────── */
+    --btn-tertiary-bg:         transparent;
+    --btn-tertiary-bg-hover:   rgba(0,0,0,0.10);
+    --btn-tertiary-bg-pressed: rgba(0,0,0,0.20);
+
+    /* ── Zwing button: danger (red) ──────────────────── */
+    --btn-danger-bg:         #dc3545;
+    --btn-danger-bg-hover:   #b02a37;
+    --btn-danger-bg-pressed: #842029;
+
+    /* ── Zwing button: accent (yellow) ───────────────── */
+    --btn-accent-bg:         #ffcd39;
+    --btn-accent-bg-hover:   #ffc107;
+    --btn-accent-bg-pressed: #cca906;
+    --btn-accent-text:       #212529;
+
+    /* ── Zwing focus ring ────────────────────────────── */
+    --focus-ring: #6ea8fe;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+}

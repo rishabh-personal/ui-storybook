@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "React Gallery (Next.js)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--workspace=@zwing/react-gallery"],
+      "port": 3000
+    },
+    {
+      "name": "React Storybook",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "storybook", "--workspace=@zwing/ui"],
+      "port": 6006
+    },
+    {
+      "name": "Vue Storybook",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "storybook", "--workspace=@zwing/vue-ui"],
+      "port": 6007
+    }
+  ]
+}

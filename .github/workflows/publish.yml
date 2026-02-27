@@ -1,0 +1,109 @@
+##############################################################################
+# publish.yml — Build, version, and publish @zwing/ui (React) to GitHub Packages
+#
+# Triggers:
+#   • Push to main with changes in packages/react-ui/** or .changeset/**
+#   • Merge of a Changesets Release PR → publishes a new npm version
+##############################################################################
+
+name: Release React UI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "packages/react-ui/**"
+      - ".changeset/**"
+      - "package.json"
+      - "turbo.json"
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  release:
+    name: Release @zwing/ui
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write       # create tags & releases
+      packages: write       # push to GitHub Packages (npm registry)
+      pull-requests: write  # open Release PRs
+
+    defaults:
+      run:
+        working-directory: packages/react-ui
+
+    steps:
+      # ── 1. Checkout ─────────────────────────────────────────────────────────
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # Changesets needs full git history
+
+      # ── 2. Setup ─────────────────────────────────────────────────────────────
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@zwing"
+
+      - name: Install dependencies (workspace root)
+        working-directory: .
+        run: npm ci
+
+      # ── 3. Type-check lib ────────────────────────────────────────────────────
+      - name: Type-check @zwing/ui
+        run: npm run typecheck:lib
+
+      # ── 4. Build ─────────────────────────────────────────────────────────────
+      - name: Build @zwing/ui library
+        run: npm run build:lib
+
+      # ── 5. Build Storybook (docs artifact) ───────────────────────────────────
+      - name: Build React Storybook
+        run: npm run build-storybook
+
+      - name: Upload Storybook artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-storybook-static
+          path: packages/react-ui/storybook-static/
+          retention-days: 30
+
+      # ── 6. Changesets: open Release PR or publish ────────────────────────────
+      - name: Create Release PR or Publish
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          publish: npm run release
+          title: "chore: release @zwing/ui"
+          commit: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # ── 7. Notify consuming repos on new publish ─────────────────────────────
+      - name: Notify consumers (repository_dispatch)
+        if: steps.changesets.outputs.published == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.CONSUMER_REPOS_TOKEN }}
+          script: |
+            const repos = process.env.CONSUMER_REPOS.split(',');
+            for (const repo of repos) {
+              const [owner, repoName] = repo.trim().split('/');
+              await github.rest.repos.createDispatchEvent({
+                owner,
+                repo: repoName,
+                event_type: 'zwing-ui-published',
+                client_payload: {
+                  version: '${{ steps.changesets.outputs.publishedPackages }}'
+                }
+              });
+              console.log(`Dispatched to ${repo}`);
+            }
+        env:
+          # Comma-separated list: "my-org/app-a,my-org/app-b"
+          CONSUMER_REPOS: ${{ vars.CONSUMER_REPOS }}

@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Syncfusion Material 3 theme ─────────────────────────────────────────── */
+/* Import the base Syncfusion CSS — consumers can override with a different theme */
+@import "@syncfusion/ej2-base/styles/material3.css";
+@import "@syncfusion/ej2-inputs/styles/material3.css";
+@import "@syncfusion/ej2-charts/styles/material3.css";
+@import "@syncfusion/ej2-richtexteditor/styles/material3.css";
+@import "@syncfusion/ej2-navigations/styles/material3.css";
+@import "@syncfusion/ej2-popups/styles/material3.css";
+@import "@syncfusion/ej2-splitbuttons/styles/material3.css";
+@import "@syncfusion/ej2-buttons/styles/material3.css";
+@import "@syncfusion/ej2-lists/styles/material3.css";
+@import "@syncfusion/ej2-dropdowns/styles/material3.css";
+@import "@syncfusion/ej2-calendars/styles/material3.css";
+
+/* ── Zwing design tokens ──────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* ── Zwing brand ──────────────────────────────── */
+    --zwing-purple:  #8540f5;
+    --zwing-purple-dark: #6610f2;
+    --zwing-cyan:    #0dcaf0;
+    --zwing-teal:    #087990;
+    --zwing-yellow:  #ffda6a;
+    --zwing-mint:    #d2f4ea;
+    --zwing-danger:  #dc3545;
+    --zwing-success: #28a745;
+
+    /* ── Syncfusion theme overrides (purple as primary) ── */
+    --color-sf-primary: var(--zwing-purple);
+
+    /* ── Spacing / radius ─────────────────────────── */
+    --radius: 0.25rem;
+
+    /* ── Text ─────────────────────────────────────── */
+    --text-primary:   #212529;
+    --text-secondary: #495057;
+    --text-disabled:  #ced4da;
+
+    /* ── Border ───────────────────────────────────── */
+    --border-default: #adb5bd;
+    --border-active:  var(--zwing-purple);
+    --border-error:   var(--zwing-danger);
+  }
+}
+
+/* ── Syncfusion component overrides — apply Zwing purple as primary ─────── */
+.e-input-focus .e-float-line::before,
+.e-input-focus .e-float-line::after {
+  background: var(--zwing-purple);
+}
+
+.e-rte-toolbar .e-toolbar-item button:hover {
+  color: var(--zwing-purple);
+}
+
+/* ── Base body styles ────────────────────────────────────────────────────── */
+@layer base {
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--text-primary);
+  }
+}
